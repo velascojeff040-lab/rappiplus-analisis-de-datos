@@ -52,15 +52,19 @@ images/      capturas de los dashboards
 
 ## Cómo reproducirlo
 
-```bash
-git clone https://github.com/velascojeff040-lab/rappiplus-analisis-de-datos.git
-cd rappiplus-analisis-de-datos
-pip install -r requirements.txt
-jupyter notebook notebooks/proyecto_rappiplus.ipynb
-```
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/velascojeff040-lab/rappiplus-analisis-de-datos/blob/main/notebooks/proyecto_rappiplus.ipynb)
 
-Los resultados ya están guardados en el notebook y se pueden revisar sin ejecutarlo. Para ejecutarlo completo hace falta conexión a internet y acceso a la base de datos de los pasos 3 y 4.
+No hace falta instalar nada. Haz clic en el botón, inicia sesión con tu cuenta de Google y sigue estos pasos:
 
-**Herramientas:** Python (pandas, SciPy, matplotlib), SQL (PostgreSQL), Tableau Public.
+1. Pulsa **Conectar**, arriba a la derecha.
+2. Pasos 1 y 2: ve a la primera celda de código del Paso 3 y elige **Entorno de ejecución → Ejecutar anteriores**. Descarga los datos, los limpia y calcula los indicadores. Debes obtener un revenue de $51.987.462,26 y un profit de $5.991.600,32.
+3. Pasos 3 y 4: no los ejecutes. Consultan una base de datos PostgreSQL del programa de formación, a la que no hay acceso público. Las consultas y sus resultados ya están guardados en el notebook y se pueden leer sin ejecutarlos.
+4. Paso 5: ejecuta las celdas una por una con `Shift + Enter`. Debes obtener Z = 0,813 y p-valor = 0,4161.
+
+Los datasets limpios que usé en Tableau están en la carpeta `data/`.
+
+**Herramientas:** Python (pandas, SciPy, matplotlib), SQL (PostgreSQL), Tableau Public
+
+**Autor:** Jefferson Velasco · Licencia MIT
 
 **Autor:** Jefferson Velasco · Licencia MIT
