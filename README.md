@@ -66,5 +66,3 @@ Los datasets limpios que usé en Tableau están en la carpeta `data/`.
 **Herramientas:** Python (pandas, SciPy, matplotlib), SQL (PostgreSQL), Tableau Public
 
 **Autor:** Jefferson Velasco · Licencia MIT
-
-**Autor:** Jefferson Velasco · Licencia MIT
