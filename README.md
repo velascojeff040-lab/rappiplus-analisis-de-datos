@@ -1,10 +1,5 @@
 # RappiPlus · De datos a decisiones de negocio
 
-![Python](https://img.shields.io/badge/Python-pandas%20%7C%20SciPy-3776AB?logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-PostgreSQL-336791?logo=postgresql&logoColor=white)
-![Tableau](https://img.shields.io/badge/Tableau-Public-E97627?logo=tableau&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
-
 Proyecto de análisis de datos de punta a punta sobre **RappiPlus**, un servicio de compras y suscripción en línea (enero-junio de 2025, Argentina, Colombia y México). Cubre calidad de datos, rentabilidad, funnel de conversión, retención por cohortes, un test A/B y dashboards ejecutivos en Tableau Public.
 
 **Dashboards:** [Ver en Tableau Public](https://public.tableau.com/app/profile/jefferson.velasco/viz/ProyectoRappiPlus_17962258470800/OverviewEjecuivo)
