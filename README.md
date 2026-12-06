@@ -1,79 +1,135 @@
-# RappiPlus: de datos a decisiones de negocio
+# RappiPlus · De datos a decisiones de negocio
 
-Análisis de punta a punta de RappiPlus, un servicio de compras y suscripción en línea (enero a junio de 2025, Argentina, Colombia y México). Evalué la calidad de los datos, la rentabilidad, el funnel de conversión, la retención de usuarios y un test A/B del checkout, y presenté los resultados en dos dashboards de Tableau.
+![Python](https://img.shields.io/badge/Python-pandas%20%7C%20SciPy-3776AB?logo=python&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-PostgreSQL-336791?logo=postgresql&logoColor=white)
+![Tableau](https://img.shields.io/badge/Tableau-Public-E97627?logo=tableau&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+Proyecto de análisis de datos de punta a punta sobre **RappiPlus**, un servicio de compras y suscripción en línea (enero-junio de 2025, Argentina, Colombia y México). Cubre calidad de datos, rentabilidad, funnel de conversión, retención por cohortes, un test A/B y dashboards ejecutivos en Tableau Public.
 
 **Dashboards:** [Ver en Tableau Public](https://public.tableau.com/app/profile/jefferson.velasco/viz/ProyectoRappiPlus_17962258470800/OverviewEjecuivo)
 
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/velascojeff040-lab/rappiplus-analisis-de-datos/blob/main/notebooks/proyecto_rappiplus.ipynb)
 
 <!--
-Cuando agregues las capturas a la carpeta images/, quita este comentario:
+  Cuando agregues las capturas a la carpeta images/, quita este comentario:
 
-![Overview Ejecutivo](images/01_overview_ejecutivo.png)
-![Detalle y drill-through](images/02_detalle_drill_through.png)
+  ![Overview Ejecutivo](images/01_overview_ejecutivo.png)
+  ![Detalle / Drill-through](images/02_detalle_drill_through.png)
 -->
 
-## Qué hice
+---
 
-1. **Calidad de datos (Python):** revisé nulos, duplicados, fechas, categorías y consistencia de montos. Eliminé 100 pedidos duplicados, recuperé categorías y canales faltantes a partir de otras columnas y conservé los valores que no se podían corregir sin suponer.
-2. **Rentabilidad (Python):** calculé revenue, costo de productos, inversión en marketing y profit, con y sin los pedidos atípicos.
-3. **Funnel de conversión (SQL):** medí los usuarios únicos en cada etapa, de la primera visita a la compra.
-4. **Retención (SQL):** analicé cohortes mensuales de registro y la retención semanal, también por tipo de plan.
-5. **Test A/B (Python):** z-test de dos proporciones, verificado con chi-cuadrado, e intervalo de confianza del 95 %.
-6. **Dashboards (Tableau):** un resumen ejecutivo y una vista de detalle con drill-through por producto.
+## Resumen
 
-## Resultados principales
+| Revenue | Costo de productos | Marketing | Profit | Ticket promedio |
+|:---:|:---:|:---:|:---:|:---:|
+| **$51.987.462** | **$43.124.018** | **$2.871.844** | **$5.991.600** | **$2.079,50** |
 
-- **Rentabilidad:** el revenue fue de $51.987.462 y el profit de $5.991.600, después de $43.124.018 en costos de productos y $2.871.844 en marketing. El resultado es preliminar: no incluye otros gastos operativos y 80 pedidos no tienen costo calculable.
-- **Pedidos atípicos:** 10 pedidos de `Laptop-Gaming-16GB`, de entre 10.000 y 20.000 unidades cada uno, concentran cerca del 81 % del revenue. Sin ellos, el revenue es de unos $9,64M. Es el hallazgo que más condiciona la lectura del negocio.
-- **Producto en pérdida:** sin los atípicos, `Laptop-Gaming-16GB` tiene profit bruto negativo, porque su costo unitario ($280,68) supera el precio de venta en muchos pedidos.
-- **Funnel:** 6.240 de 7.796 usuarios (80,04 %) completan la compra. La mayor fuga ocurre entre iniciar el checkout y registrar el pago, donde se pierde el 13,29 % de los usuarios.
-- **Retención:** alrededor del 42 % de los usuarios sigue activo cada semana y no cae entre la semana 1 y la 3. El plan pagado retiene cerca del 61 % frente a cerca del 36 % del plan free. Es una asociación y no demuestra causalidad.
-- **Test A/B:** el checkout nuevo convirtió 16,29 % frente a 15,69 % del control (+0,60 puntos porcentuales), con p-valor de 0,4161. La diferencia no es estadísticamente significativa, así que no recomiendo implementarlo como una mejora comprobada.
+## Preguntas de negocio
+
+1. **Datos:** ¿se puede confiar en ellos?
+2. **Rentabilidad:** ¿el negocio es rentable?
+3. **Funnel:** ¿en qué etapa se pierden los usuarios?
+4. **Retención:** ¿los usuarios regresan?
+5. **Experimento:** ¿el cambio en el checkout genera impacto?
+6. **Comunicación:** ¿cómo presentar los resultados a la dirección?
+
+## Metodología
+
+| Paso | Qué se hizo | Herramienta |
+|---|---|---|
+| 1. Calidad de datos | Revisión de nulos, duplicados, fechas, categorías, montos y anomalías; exportación de datasets limpios | Python (pandas) |
+| 2. Rentabilidad | Revenue, costos, marketing, profit, ticket promedio, productos más vendidos y gasto por canal, con y sin pedidos atípicos | Python (pandas) |
+| 3. Funnel de conversión | Usuarios únicos y conversión entre etapas, de `first_visit` a `purchase` | SQL (PostgreSQL) |
+| 4. Retención por cohortes | Cohortes mensuales de registro, retención semanal y comparación por tipo de plan | SQL + matplotlib |
+| 5. Test estadístico | z-test de dos proporciones (verificado con chi-cuadrado) e intervalo de confianza del 95 % | Python (SciPy) |
+| 6. Dashboards | Overview ejecutivo y detalle con drill-through | Tableau Public |
+
+## Hallazgos clave
+
+| Contexto | Hallazgo | Impacto |
+|---|---|---|
+| **Rentabilidad** | Profit positivo de $5,99M sobre $51,99M de revenue, antes de otros gastos operativos. | El resultado es preliminar: hay 80 pedidos sin costo calculable. |
+| **Pedidos atípicos** | 10 pedidos de `Laptop-Gaming-16GB` (entre 10.000 y 20.000 unidades) concentran cerca del 81 % del revenue. Sin ellos, el revenue es de ≈ $9,64M. | El resultado global depende de esos registros; hay que validar si son reales. |
+| **Producto en pérdida** | `Laptop-Gaming-16GB` tiene profit bruto negativo sin atípicos: su costo unitario ($280,68) supera el precio de venta en muchos pedidos. | Revisar la política de precios de ese producto. |
+| **Marketing** | Inversión repartida: Social 34,0 %, Organic 33,9 % y Paid Search 32,1 %. | Sin concentración en un solo canal. |
+| **Funnel** | 6.240 de 7.796 usuarios (80,04 %) completan la compra. La mayor fuga está entre `begin_checkout` y `add_payment_info` (−13,29 %, 958 usuarios). | Simplificar el pago, mostrar el costo total antes y ampliar medios de pago. |
+| **Retención** | La retención semanal es estable en ≈ 42 %. El plan pagado retiene ≈ 61 % frente a ≈ 36 % del plan free. | Es una asociación, no una causa: conviene validarla con un experimento. |
+| **Test A/B** | El checkout nuevo convirtió 16,29 % frente a 15,69 % (+0,60 p.p.), con p-valor = 0,4161. | No hay evidencia estadística suficiente: no se recomienda implementarlo como mejora comprobada. |
 
 ## Recomendaciones
 
+- Revisar la política de precios de `Laptop-Gaming-16GB`, y con menor urgencia la de `Blender-XL-Red` y `Jacket-Winter-M`.
 - Validar con el área comercial si los 10 pedidos atípicos son reales o errores de registro.
-- Revisar el precio de `Laptop-Gaming-16GB`.
-- Registrar el canal o la campaña en cada pedido para poder medir el retorno de marketing.
-- Repetir el test A/B con cambios más específicos en el pago y una muestra mayor.
+- Registrar el identificador de campaña o canal en cada pedido para medir el retorno de marketing.
+- Atacar la fuga del checkout y repetir el test A/B con cambios más específicos y una muestra mayor.
+- Aumentar la conversión de free a paid y reactivar a los usuarios free durante su primera semana.
 
 ## Limitaciones
 
-- Los datos cubren seis meses, así que no hay comparación interanual.
-- Conservé 4 pedidos con cantidades negativas como posibles devoluciones; los datos no lo confirman.
-- El profit no incluye otros gastos operativos.
+- El profit no incluye otros gastos operativos, y 80 pedidos (30 sin producto y 50 sin cantidad) no tienen costo calculable.
+- Los 4 pedidos con cantidades negativas se conservaron como posibles devoluciones, aunque los datos no lo confirman.
+- Los datos cubren de enero a junio de 2025, por lo que no hay comparación interanual.
+- La retención por plan muestra una asociación y no demuestra causalidad.
+
+## Datos
+
+Los datasets limpios están en `data/` (resultado del Paso 1 del notebook):
+
+| Archivo | Registros | Contenido |
+|---|---:|---|
+| `orders_clean.csv` | 25.000 | Pedidos: `id_pedido`, `id_usuario`, `fecha_hora_pedido`, `pais`, `dispositivo`, `fuente_referencia`, `nombre_producto`, `categoria_producto`, `cantidad`, `precio_unitario`, `monto_descuento`, `monto_total`, `pedido_atipico` |
+| `catalog_clean.csv` | 7 | Catálogo: `nombre_producto`, `categoria_producto`, `costo_unitario`, `proveedor` |
+| `marketing_clean.csv` | 1.620 | Inversión: `fecha`, `pais`, `id_campaña`, `canal`, `gasto` |
+
+`pedido_atipico` marca los pedidos con más de 100 unidades. Los datos de eventos, usuarios y actividad de los Pasos 3 y 4 no se incluyen en el repositorio (ver "Limitaciones de reproducibilidad").
+
+## Estructura del repositorio
+
+```
+rappiplus-analisis-de-datos/
+├── data/
+│   ├── orders_clean.csv
+│   ├── catalog_clean.csv
+│   └── marketing_clean.csv
+├── images/
+├── notebooks/
+│   └── proyecto_rappiplus.ipynb
+├── .gitignore
+├── LICENSE
+├── README.md
+└── requirements.txt
+```
 
 ## Cómo reproducirlo
 
 No hace falta instalar nada. Haz clic en el botón de Colab, inicia sesión con tu cuenta de Google y sigue estos pasos:
 
 1. Pulsa **Conectar**, arriba a la derecha.
-2. **Pasos 1 y 2:** ve a la primera celda de código del Paso 3 y elige **Entorno de ejecución → Ejecutar anteriores**. Descarga los datos originales, los limpia y calcula los indicadores. Debes obtener un revenue de $51.987.462,26 y un profit de $5.991.600,32.
-3. **Pasos 3 y 4:** no los ejecutes (ver la sección siguiente).
-4. **Paso 5:** ejecuta las celdas una por una con `Shift + Enter`. Debes obtener Z = 0,813 y p-valor = 0,4161.
+2. **Pasos 1 y 2:** ve a la primera celda de código del Paso 3 y elige **Entorno de ejecución → Ejecutar anteriores**. Descarga los datos originales desde URLs públicas, los limpia y calcula los indicadores. Debes obtener un revenue de $51.987.462,26 y un profit de $5.991.600,32.
+3. **Pasos 3 y 4:** sáltalos. Consultan una base de datos PostgreSQL del programa de formación a la que no hay acceso público, así que la conexión falla (ver la sección siguiente). Sus consultas y resultados ya están guardados en el notebook y se pueden leer sin ejecutarlos.
+4. **Paso 5:** ejecuta las celdas una por una con `Shift + Enter`. Descarga el archivo del experimento y debes obtener Z = 0,813 y p-valor = 0,4161.
 
 No uses "Ejecutar todo", porque se detiene en el primer error, que ocurre en el Paso 3. Los CSV limpios que genera el notebook se borran al cerrar la sesión de Colab; los que usé en Tableau están en `data/`.
 
+Para ejecutarlo en tu computador, en lugar de Colab, descarga el repositorio, instala las dependencias con `pip install -r requirements.txt` y abre el notebook con Jupyter. En Linux y Mac usa `python3` y `pip3`.
+
 ## Limitaciones de reproducibilidad
 
-Los pasos 3 (funnel de conversión) y 4 (retención por cohortes) usan tablas de una base de datos PostgreSQL del programa de formación (`events`, `users` y `user_activity`). Esos datos no son públicos y no están en este repositorio, así que **estos dos pasos no se pueden reproducir** sin acceso a esa base.
+Los pasos 3 (funnel de conversión) y 4 (retención por cohortes) usan tres tablas de una base de datos PostgreSQL del programa de formación: `events`, `users` y `user_activity`. Esos datos no son públicos y no están en este repositorio, así que **estos dos pasos no se pueden reproducir** sin acceso a esa base.
 
 Lo que sí está disponible:
 
 - Las consultas SQL y sus resultados, guardados en el notebook.
-- La descripción de las tablas necesarias: `events` (`id_usuario`, `nombre_evento`), `users` (`id_usuario`, `fecha_registro`, `tipo_plan`) y `user_activity` (`id_usuario`, `dias_despues_registro`, `activo`).
+- La estructura mínima de las tablas: `events` (`id_usuario`, `nombre_evento`), `users` (`id_usuario`, `fecha_registro`, `tipo_plan`) y `user_activity` (`id_usuario`, `dias_despues_registro`, `activo`).
 
 Quien disponga de datos con esa estructura puede ejecutar las mismas consultas cambiando la conexión del notebook, aunque los resultados serán distintos.
 
-## Estructura
+## Autor
 
-```
-data/        orders_clean.csv, catalog_clean.csv, marketing_clean.csv
-notebooks/   proyecto_rappiplus.ipynb
-images/      capturas de los dashboards
-```
+**Jefferson Velasco** · [Perfil en Tableau Public](https://public.tableau.com/app/profile/jefferson.velasco)
 
-**Herramientas:** Python (pandas, SciPy, matplotlib), SQL (PostgreSQL), Tableau Public.
+## Licencia
 
-**Autor:** Jefferson Velasco · Licencia MIT
+Distribuido bajo licencia MIT. Ver [LICENSE](LICENSE).
