@@ -4,6 +4,8 @@ Análisis de punta a punta de RappiPlus, un servicio de compras y suscripción e
 
 **Dashboards:** [Ver en Tableau Public](https://public.tableau.com/app/profile/jefferson.velasco/viz/ProyectoRappiPlus_17962258470800/OverviewEjecuivo)
 
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/velascojeff040-lab/rappiplus-analisis-de-datos/blob/main/notebooks/proyecto_rappiplus.ipynb)
+
 <!--
 Cuando agregues las capturas a la carpeta images/, quita este comentario:
 
@@ -40,7 +42,29 @@ Cuando agregues las capturas a la carpeta images/, quita este comentario:
 
 - Los datos cubren seis meses, así que no hay comparación interanual.
 - Conservé 4 pedidos con cantidades negativas como posibles devoluciones; los datos no lo confirman.
-- Los datos de eventos, usuarios y actividad vienen de una base de datos PostgreSQL del programa de formación y no están en este repositorio. Sus resultados quedan guardados en el notebook.
+- El profit no incluye otros gastos operativos.
+
+## Cómo reproducirlo
+
+No hace falta instalar nada. Haz clic en el botón de Colab, inicia sesión con tu cuenta de Google y sigue estos pasos:
+
+1. Pulsa **Conectar**, arriba a la derecha.
+2. **Pasos 1 y 2:** ve a la primera celda de código del Paso 3 y elige **Entorno de ejecución → Ejecutar anteriores**. Descarga los datos originales, los limpia y calcula los indicadores. Debes obtener un revenue de $51.987.462,26 y un profit de $5.991.600,32.
+3. **Pasos 3 y 4:** no los ejecutes (ver la sección siguiente).
+4. **Paso 5:** ejecuta las celdas una por una con `Shift + Enter`. Debes obtener Z = 0,813 y p-valor = 0,4161.
+
+No uses "Ejecutar todo", porque se detiene en el primer error, que ocurre en el Paso 3. Los CSV limpios que genera el notebook se borran al cerrar la sesión de Colab; los que usé en Tableau están en `data/`.
+
+## Limitaciones de reproducibilidad
+
+Los pasos 3 (funnel de conversión) y 4 (retención por cohortes) usan tablas de una base de datos PostgreSQL del programa de formación (`events`, `users` y `user_activity`). Esos datos no son públicos y no están en este repositorio, así que **estos dos pasos no se pueden reproducir** sin acceso a esa base.
+
+Lo que sí está disponible:
+
+- Las consultas SQL y sus resultados, guardados en el notebook.
+- La descripción de las tablas necesarias: `events` (`id_usuario`, `nombre_evento`), `users` (`id_usuario`, `fecha_registro`, `tipo_plan`) y `user_activity` (`id_usuario`, `dias_despues_registro`, `activo`).
+
+Quien disponga de datos con esa estructura puede ejecutar las mismas consultas cambiando la conexión del notebook, aunque los resultados serán distintos.
 
 ## Estructura
 
@@ -50,19 +74,6 @@ notebooks/   proyecto_rappiplus.ipynb
 images/      capturas de los dashboards
 ```
 
-## Cómo reproducirlo
-
-[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/velascojeff040-lab/rappiplus-analisis-de-datos/blob/main/notebooks/proyecto_rappiplus.ipynb)
-
-No hace falta instalar nada. Haz clic en el botón, inicia sesión con tu cuenta de Google y sigue estos pasos:
-
-1. Pulsa **Conectar**, arriba a la derecha.
-2. Pasos 1 y 2: ve a la primera celda de código del Paso 3 y elige **Entorno de ejecución → Ejecutar anteriores**. Descarga los datos, los limpia y calcula los indicadores. Debes obtener un revenue de $51.987.462,26 y un profit de $5.991.600,32.
-3. Pasos 3 y 4: no los ejecutes. Consultan una base de datos PostgreSQL del programa de formación, a la que no hay acceso público. Las consultas y sus resultados ya están guardados en el notebook y se pueden leer sin ejecutarlos.
-4. Paso 5: ejecuta las celdas una por una con `Shift + Enter`. Debes obtener Z = 0,813 y p-valor = 0,4161.
-
-Los datasets limpios que usé en Tableau están en la carpeta `data/`.
-
-**Herramientas:** Python (pandas, SciPy, matplotlib), SQL (PostgreSQL), Tableau Public
+**Herramientas:** Python (pandas, SciPy, matplotlib), SQL (PostgreSQL), Tableau Public.
 
 **Autor:** Jefferson Velasco · Licencia MIT
