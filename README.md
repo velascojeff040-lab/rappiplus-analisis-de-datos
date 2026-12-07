@@ -4,7 +4,7 @@ Proyecto de análisis de datos de punta a punta sobre **RappiPlus**, un servicio
 
 **Dashboards:** [Ver en Tableau Public](https://public.tableau.com/app/profile/jefferson.velasco/viz/ProyectoRappiPlus_17962258470800/OverviewEjecuivo)
 
-[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/velascojeff040-lab/rappiplus-analisis-de-datos/blob/main/notebooks/proyecto_rappiplus.ipynb)
+ ## Abrir en Colab (https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/velascojeff040-lab/rappiplus-analisis-de-datos/blob/main/notebooks/proyecto_rappiplus.ipynb)
 
 <!--
   Cuando agregues las capturas a la carpeta images/, quita este comentario:
